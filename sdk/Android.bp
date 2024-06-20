@@ -33,3 +33,28 @@ android_library {
     ],
     java_version: "1.7",
 }
+
+java_import {
+    name: "com.madgag.spongycastle_bcpkix-jdk15on-nodeps",
+    jars: ["com/madgag/spongycastle/bcpkix-jdk15on/bcpkix-jdk15on-1.58.0.0.jar"],
+    sdk_version: "34",
+    min_sdk_version: "14",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+}
+
+java_library_static {
+    name: "com.madgag.spongycastle_bcpkix-jdk15on",
+    sdk_version: "34",
+    min_sdk_version: "14",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    static_libs: [
+        "com.madgag.spongycastle_bcpkix-jdk15on-nodeps",
+    ],
+    java_version: "1.7",
+}
